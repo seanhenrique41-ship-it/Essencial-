@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loja de Livros — Minha Loja</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Loja de livros e desenvolvimento pessoal. Compre livros físicos e e-books.">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">MinhaLojaLivros</a>
+      <nav class="main-nav">
+        <a href="#catalog">Catálogo</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="cart-btn" id="cart-btn" aria-live="polite" aria-atomic="true">
+        🛒 <span id="cart-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Livros que transformam rotina em propósito</h1>
+        <p>Desenvolvimento pessoal, produtividade, hábitos e ficção selecionada.</p>
+        <a href="#catalog" class="btn-primary">Ver catálogo</a>
+      </div>
+    </section>
+
+    <section id="catalog" class="container catalog">
+      <h2>Catálogo</h2>
+      <div id="product-grid" class="product-grid">
+        <!-- Cards gerados por JS -->
+      </div>
+    </section>
+
+    <section id="sobre" class="container about">
+      <h2>Sobre a loja</h2>
+      <p>Loja exemplo criada para vender livros físicos e digitais. Substitua textos, imagens e preços conforme necessário.</p>
+    </section>
+
+    <section id="contato" class="container contact">
+      <h2>Contato</h2>
+      <form id="contact-form" class="contact-form">
+        <label>
+          Seu nome
+          <input type="text" name="name" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          Mensagem
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <button type="submit" class="btn-secondary">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal produto -->
+  <div class="modal-backdrop" id="product-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">✕</button>
+      <div class="modal-content">
+        <img id="modal-image" src="" alt="">
+        <div class="modal-info">
+          <h3 id="modal-title"></h3>
+          <p id="modal-author" class="muted"></p>
+          <p id="modal-desc"></p>
+          <p class="price" id="modal-price"></p>
+          <div class="modal-actions">
+            <label>
+              Quantidade:
+              <input type="number" id="modal-qty" value="1" min="1" />
+            </label>
+            <button id="add-to-cart" class="btn-primary">Adicionar ao carrinho</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carrinho (drawer) -->
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Seu carrinho</h3>
+      <button id="close-cart" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <!-- itens -->
+    </div>
+    <div class="cart-footer">
+      <p>Subtotal: <strong id="cart-subtotal">R$ 0,00</strong></p>
+      <button id="checkout-btn" class="btn-primary">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <!-- Checkout modal simples -->
+  <div class="modal-backdrop" id="checkout-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button class="modal-close" id="checkout-close" aria-label="Fechar">✕</button>
+      <div class="modal-content checkout-content">
+        <h3 id="checkout-title">Finalizar compra</h3>
+        <form id="checkout-form">
+          <label>
+            Nome completo
+            <input type="text" name="fullname" required>
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required>
+          </label>
+          <label>
+            Endereço de entrega
+            <textarea name="address" rows="2" required></textarea>
+          </label>
+          <label>
+            Observações (opcional)
+            <textarea name="note" rows="2"></textarea>
+          </label>
+          <p class="muted small">Observação: este checkout é demonstrativo — implemente uma integração com gateway de pagamento para processar pedidos.</p>
+          <button type="submit" class="btn-primary">Confirmar pedido</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> MinhaLojaLivros — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>TV 
